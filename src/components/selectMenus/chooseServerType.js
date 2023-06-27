@@ -43,50 +43,5 @@ module.exports = {
     modal.addComponents(firstActionRow);
 
     await interaction.showModal(modal);
-
-    /*    switch (interaction.values[0]) {
-      case "university":
-        await interaction.followUp({
-          content: local["uniContent"],
-          //  "Escolheu: **Universidade**"
-          ephemeral: true,
-        });
-        break;
-      case "faculty":
-        await interaction.reply({
-          content: local["facContent"],
-          //  "Escolheu: **Faculdade**"
-          ephemeral: true,
-        });
-        break;
-      case "polytechnicInstitute":
-        await interaction.reply({
-          content: local["polyContent"],
-          //  "Escolheu: **Instituto Politécnico**"
-          ephemeral: true,
-        });
-        break;
-      case "higherInstitute":
-        await interaction.reply({
-          content: local["higherContent"],
-          //  "Escolheu: **Instituto/Escola Superior**"
-          ephemeral: true,
-        });
-        break;
-      case "school":
-        await interaction.reply({
-          content: local["schoolContent"],
-          //  "Escolheu: **Escola/Colégio**",
-          ephemeral: true,
-        });
-        break;
-      case "course":
-        await interaction.reply({
-          content: local["courseContent"],
-          // "Escolheu: **Curso**",
-          ephemeral: true,
-        });
-        break;
-    }*/
   },
 };

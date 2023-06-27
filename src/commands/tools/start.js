@@ -8,6 +8,7 @@ const {
 } = require("discord.js");
 const mongoose = require("mongoose");
 const Guild = require("../../schemas/guild");
+const fs = require("fs");
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -21,7 +22,6 @@ module.exports = {
     })
     .setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
   async execute(interaction) {
-    let menu;
     let guildProfile = await Guild.findOne({ guildId: interaction.guild.id });
 
     if (!guildProfile) {
@@ -52,150 +52,83 @@ module.exports = {
       //  console.log(guildProfile);
     }
 
-    const fs = require("fs");
-    const pathToDirectory = "src/localization";
-    let myArray;
-    const languages = [];
-
-    fs.readdir(pathToDirectory, (error, files) => {
-      if (error) {
-        console.log(error);
-      } else {
-        //  console.log(files);
-        //  console.log(files.length);
-
-        for (let i = 0; i < files.length; i++) {
-          myArray = files[i].split(".json");
-          languages.push(myArray[0]);
-        }
-        console.log(languages);
-      }
-    });
-
     if (!guildProfile["guildCreatedUsingBot"]) {
-      switch (interaction.locale) {
-        case "pt-BR":
+      const pathToDirectory = "src/localization";
+      let myArray;
+      const languages = [];
+      const selectMenuOptions = [];
+      let menu;
+
+      fs.readdir(pathToDirectory, async (error, files) => {
+        if (error) {
+          console.log(error);
+        } else {
+          for (let i = 0; i < files.length; i++) {
+            myArray = files[i].split(".json");
+            languages.push(myArray[0]);
+          }
+          //  console.log(languages);
+
+          for (const value of languages) {
+            const local = require("../../localization/" + value + ".json");
+
+            selectMenuOptions.push(
+              new StringSelectMenuOptionBuilder({
+                label: local["language"],
+                value: value,
+                description: local["langDescription"],
+                emoji: {
+                  name: local["langEmoji"],
+                },
+              })
+            );
+          }
+          //  console.log(selectMenuOptions);
+
           menu = new StringSelectMenuBuilder()
             .setCustomId("chooseLanguage")
             .setMinValues(1)
             .setMaxValues(1)
-            .setOptions(
-              new StringSelectMenuOptionBuilder({
-                label: "Português",
-                value: "pt-PT",
-                description: "O servidor será configurado em Português",
-                emoji: {
-                  name: "🇵🇹",
-                },
-              }),
-              new StringSelectMenuOptionBuilder({
-                label: "Inglês Britânico",
-                value: "en-GB",
-                description: "O servidor será configurado em Inglês Britânico",
-                emoji: {
-                  name: "🇬🇧",
-                },
-              })
-            );
+            .setOptions(selectMenuOptions);
+        }
+        await interaction
+          .reply({
+            content:
+              "Por favor seleciona a linguagem que queres para o servidor.",
+            //  "Please select the language you want for the server."
+            ephemeral: true,
+            components: [new ActionRowBuilder().addComponents(menu)],
+          })
+          .then(async (response) => {
+            const collectorFilter = (i) => i.user.id === interaction.user.id;
 
-          await interaction
-            .reply({
-              content:
-                "Por favor seleciona a linguagem que queres para o servidor.",
-              ephemeral: true,
-              components: [new ActionRowBuilder().addComponents(menu)],
-            })
-            .then(async (response) => {
-              const collectorFilter = (i) => i.user.id === interaction.user.id;
+            try {
+              const confirmation = await response.awaitMessageComponent({
+                filter: collectorFilter,
+                type: ComponentType.StringSelect,
+                time: 60000,
+              });
 
-              try {
-                const confirmation = await response.awaitMessageComponent({
-                  filter: collectorFilter,
-                  type: ComponentType.StringSelect,
-                  time: 60000,
-                });
-
-                if (confirmation.customId === "chooseLanguage") {
-                  await interaction.editReply({
-                    content: `Você selecionou: ${confirmation.values[0]}`,
-                    components: [],
-                  });
-                } else {
-                  await interaction.editReply({
-                    content: "Ação cancelada.",
-                    components: [],
-                  });
-                }
-              } catch (e) {
+              if (confirmation.customId === "chooseLanguage") {
                 await interaction.editReply({
-                  content:
-                    "Ação cancelada. Confirmação não recebida no espaço de 1 minuto.",
+                  content: `Você selecionou: ${confirmation.values[0]}`,
+                  components: [],
+                });
+              } else {
+                await interaction.editReply({
+                  content: "Ação cancelada.",
                   components: [],
                 });
               }
-            });
-          break;
-        default:
-          menu = new StringSelectMenuBuilder()
-            .setCustomId("chooseLanguage")
-            .setMinValues(1)
-            .setMaxValues(1)
-            .setOptions(
-              new StringSelectMenuOptionBuilder({
-                label: "Portuguese",
-                value: "pt-PT",
-                description: "The server will be configured in Portuguese",
-                emoji: {
-                  name: "🇵🇹",
-                },
-              }),
-              new StringSelectMenuOptionBuilder({
-                label: "British English",
-                value: "en-GB",
-                description: "The server will be configured in British English",
-                emoji: {
-                  name: "🇬🇧",
-                },
-              })
-            );
-
-          await interaction
-            .reply({
-              content: "Please select the language you want for the server.",
-              ephemeral: true,
-              components: [new ActionRowBuilder().addComponents(menu)],
-            })
-            .then(async (response) => {
-              const collectorFilter = (i) => i.user.id === interaction.user.id;
-
-              try {
-                const confirmation = await response.awaitMessageComponent({
-                  filter: collectorFilter,
-                  type: ComponentType.StringSelect,
-                  time: 60000,
-                });
-
-                if (confirmation.customId === "chooseLanguage") {
-                  await interaction.editReply({
-                    content: `You selected: ${confirmation.values[0]}`,
-                    components: [],
-                  });
-                } else {
-                  await interaction.editReply({
-                    content: "Action cancelled.",
-                    components: [],
-                  });
-                }
-              } catch (e) {
-                await interaction.editReply({
-                  content:
-                    "Confirmation not received within 1 minute, cancelling.",
-                  components: [],
-                });
-              }
-            });
-          break;
-      }
+            } catch (e) {
+              await interaction.editReply({
+                content:
+                  "Ação cancelada. Confirmação não recebida no espaço de 1 minuto.",
+                components: [],
+              });
+            }
+          });
+      });
     } else {
       switch (interaction.locale) {
         case "pt-BR":

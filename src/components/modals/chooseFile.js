@@ -1,5 +1,9 @@
-const { createCategories } = require("../../createFuntions/createCategories");
-const { createRoles } = require("../../createFuntions/createRoles");
+const {
+  ActionRowBuilder,
+  ButtonBuilder,
+  ButtonStyle,
+  ComponentType,
+} = require("discord.js");
 const guildP = require("../../schemas/guild.js");
 const XLSX = require("xlsx");
 
@@ -23,40 +27,53 @@ module.exports = {
 
     console.log(data);
 
-    await interaction.guild
-      .edit({
-        defaultMessageNotifications: 1,
-        explicitContentFilter: 2,
-        verificationLevel: 2,
-        features: [],
+    const btnConfirm = new ButtonBuilder()
+      .setCustomId("confirmStart")
+      .setLabel("Confirm")
+      .setStyle(ButtonStyle.Success);
+
+    const btnCancel = new ButtonBuilder()
+      .setCustomId("cancelBtn")
+      .setLabel("Cancel")
+      .setStyle(ButtonStyle.Danger);
+
+    await interaction
+      .reply({
+        content: local["confirmStartMsg"],
+        components: [
+          new ActionRowBuilder().addComponents(btnConfirm, btnCancel),
+        ],
+        ephemeral: true,
       })
-      .then(async (updatedGuild) => {
-        await updatedGuild.roles.cache.forEach(async (role) => {
-          if (!(role.name == "University BOT" || role.name == "@everyone")) {
-            await role.delete().catch(console.error);
+      .then(async (response) => {
+        const collectorFilter = (i) => i.user.id === interaction.user.id;
+
+        try {
+          const confirmation = await response.awaitMessageComponent({
+            filter: collectorFilter,
+            type: ComponentType.Button,
+            time: 60000,
+          });
+
+          if (confirmation.customId === "cancelBtn") {
+            await interaction.deleteReply();
+          } else if (
+            confirmation.customId != "cancelBtn" &&
+            confirmation.customId != "confirmStart"
+          ) {
+            await interaction.editReply({
+              content: local["cancelMsg"],
+              // "Ação cancelada."
+              components: [],
+            });
           }
-        });
-        await updatedGuild.channels.cache.forEach(async (channel) => {
-          if (!channel.isThread()) {
-            // Looping through the guild channels.
-            await channel.delete().catch(console.error);
-          }
-        });
-
-        await createRoles(updatedGuild);
-        await createCategories(updatedGuild);
-
-        //  console.log(local);
-
-        await updatedGuild.channels.cache
-          .find((channel) => channel.name === local["welcome"])
-          .send({ content: "Done!", ephemeral: true });
-
-        guildProfile["guildCreatedUsingBot"] = true;
-        await guildProfile.save().catch(console.error);
-        console.log("Server profile updated!");
-        console.log(guildProfile);
-      })
-      .catch(console.error);
+        } catch (e) {
+          await interaction.editReply({
+            content: local["confirmNotReceived"],
+            //  "Ação cancelada. Confirmação não recebida no espaço de 1 minuto."
+            components: [],
+          });
+        }
+      });
   },
 };

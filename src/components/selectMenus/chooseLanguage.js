@@ -90,7 +90,7 @@ module.exports = {
 
           if (confirmation.customId === "chooseServerType") {
             await interaction.editReply({
-              content: `${local["confirmAwaitContent"]}: ${
+              content: `${local["confirmSelected"]}: ${
                 local[confirmation.values[0]]
               }`,
               // `Você selecionou: ${confirmation.values[0]}`
@@ -98,7 +98,7 @@ module.exports = {
             });
           } else {
             await interaction.editReply({
-              content: local["actionCancelled"],
+              content: local["cancelMsg"],
               // "Ação cancelada."
               components: [],
             });
