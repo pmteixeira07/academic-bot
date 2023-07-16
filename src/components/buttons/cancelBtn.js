@@ -14,7 +14,7 @@ module.exports = {
     const local = require("../../localization/" + guildLanguage + ".json");
 
     await interaction.reply({
-      content: local["cancelMsg"],
+      content: local[2]["cancelMsg"],
       ephemeral: true,
     });
   },

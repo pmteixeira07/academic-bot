@@ -7,6 +7,7 @@ const guildSchema = new Schema({
   guildLanguage: String,
   guildType: String,
   guildCreatedUsingBot: Boolean,
+  filePath: String,
 });
 
 module.exports = new model("Guild", guildSchema, "guilds");

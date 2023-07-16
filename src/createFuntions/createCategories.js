@@ -2,6 +2,7 @@ const { PermissionFlagsBits, ChannelType } = require("discord.js");
 const { getRoleIDs } = require("./createRoles");
 const { MODPermsDeny, GeneralPerms } = require("./Permissions/Permissions");
 const guildP = require("../schemas/guild.js");
+//  const XLSX = require("xlsx");
 
 async function createCategories(Guild) {
   const RoleIDs = await getRoleIDs(Guild);
@@ -13,12 +14,15 @@ async function createCategories(Guild) {
 
   const local = require("../localization/" + guildLanguage + ".json");
 
-  //  console.log(local);
+  //  const guildType = guildProfile["guildType"];
+  //  const filePath = guildProfile["filePath"];
+
+  //  const workbook = XLSX.readFile(filePath);
 
   //  Reception Category
   await Guild.channels
     .create({
-      name: local["reception"],
+      name: local[5]["reception"],
       type: ChannelType.GuildCategory,
       permissionOverwrites: [
         {
@@ -56,14 +60,14 @@ async function createCategories(Guild) {
 
       await Guild.channels
         .create({
-          name: local["welcome"],
+          name: local[5]["welcome"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["rules"],
+          name: local[5]["rules"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
         })
@@ -75,14 +79,14 @@ async function createCategories(Guild) {
         });
       await Guild.channels
         .create({
-          name: local["faq"],
+          name: local[5]["faq"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["login"],
+          name: local[5]["login"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
           permissionOverwrites: [
@@ -124,7 +128,7 @@ async function createCategories(Guild) {
   // Staff Category
   await Guild.channels
     .create({
-      name: local["staff"],
+      name: local[5]["staff"],
       type: ChannelType.GuildCategory,
       permissionOverwrites: [
         {
@@ -159,14 +163,14 @@ async function createCategories(Guild) {
 
       await Guild.channels
         .create({
-          name: local["staffChat"],
+          name: local[5]["staffChat"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["staffCommands"],
+          name: local[5]["staffCommands"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
           permissionOverwrites: [
@@ -195,7 +199,7 @@ async function createCategories(Guild) {
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["defaultLogs"],
+          name: local[5]["defaultLogs"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
           permissionOverwrites: [
@@ -238,7 +242,7 @@ async function createCategories(Guild) {
         .catch(console.error);
       await Guild.channels
         .create({
-          name: local["messageLogs"],
+          name: local[5]["messageLogs"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
           permissionOverwrites: [
@@ -264,7 +268,7 @@ async function createCategories(Guild) {
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["staffLogs"],
+          name: local[5]["staffLogs"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
           permissionOverwrites: [
@@ -289,7 +293,7 @@ async function createCategories(Guild) {
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["staffVC"],
+          name: local[5]["staffVC"],
           type: ChannelType.GuildVoice,
           parent: CategoryChannel,
         })
@@ -299,7 +303,7 @@ async function createCategories(Guild) {
   // Important Category
   await Guild.channels
     .create({
-      name: "🚨・Important・🚨",
+      name: local[5]["important"],
       type: ChannelType.GuildCategory,
       permissionOverwrites: [
         {
@@ -337,42 +341,42 @@ async function createCategories(Guild) {
 
       await Guild.channels
         .create({
-          name: local["announcements"],
+          name: local[5]["announcements"],
           type: ChannelType.GuildAnnouncement,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["calendar"],
+          name: local[5]["calendar"],
           type: ChannelType.GuildAnnouncement,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["cUnitFiles"],
+          name: local[5]["cUnitFiles"],
           type: ChannelType.GuildAnnouncement,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["schedules"],
+          name: local[5]["schedules"],
           type: ChannelType.GuildAnnouncement,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["exams"],
+          name: local[5]["exams"],
           type: ChannelType.GuildAnnouncement,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["support"],
+          name: local[5]["support"],
           type: ChannelType.GuildForum,
           parent: CategoryChannel,
           permissionOverwrites: [
@@ -426,7 +430,7 @@ async function createCategories(Guild) {
         });
       await Guild.channels
         .create({
-          name: local["roles"],
+          name: local[5]["roles"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
           permissionOverwrites: [
@@ -443,7 +447,7 @@ async function createCategories(Guild) {
   // Public Chats Category
   await Guild.channels
     .create({
-      name: local["publicChats"],
+      name: local[5]["publicChats"],
       type: ChannelType.GuildCategory,
       permissionOverwrites: [],
     })
@@ -452,7 +456,7 @@ async function createCategories(Guild) {
 
       await Guild.channels
         .create({
-          name: local["generalChat"],
+          name: local[5]["generalChat"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
           permissionOverwrites: [
@@ -470,7 +474,7 @@ async function createCategories(Guild) {
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["worldChat"],
+          name: local[5]["worldChat"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
           permissionOverwrites: [
@@ -488,34 +492,34 @@ async function createCategories(Guild) {
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["offTopic"],
+          name: local[5]["offTopic"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["emojis"],
+          name: local[5]["emojis"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["divulgation"],
+          name: local[5]["divulgation"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["commandsRoom"],
+          name: local[5]["commandsRoom"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels.create({
-        name: local["generalVC"],
+        name: local[5]["generalVC"],
         type: ChannelType.GuildVoice,
         parent: CategoryChannel,
       });
@@ -524,7 +528,7 @@ async function createCategories(Guild) {
   // Study Rooms Category
   await Guild.channels
     .create({
-      name: local["studyRooms"],
+      name: local[5]["studyRooms"],
       type: ChannelType.GuildCategory,
       permissionOverwrites: [],
     })
@@ -533,17 +537,49 @@ async function createCategories(Guild) {
 
       for (let i = 1; i < 9; i++) {
         await Guild.channels.create({
-          name: local["studyRoomVC"] + i,
+          name: `${local[5]["studyRoomVC"]} ${i}`,
           type: ChannelType.GuildVoice,
           parent: CategoryChannel,
         });
       }
     });
 
+  /*
+  let sheetnames, data;
+  switch (guildType) {
+    case "university":
+      sheetnames = workbook.SheetNames[0];
+      data = XLSX.utils.sheet_to_json(workbook.Sheets[sheetnames]);
+      break;
+    case "faculty":
+      sheetnames = workbook.SheetNames[1];
+      data = XLSX.utils.sheet_to_json(workbook.Sheets[sheetnames]);
+      break;
+    case "polytechnicInstitute":
+      sheetnames = workbook.SheetNames[2];
+      data = XLSX.utils.sheet_to_json(workbook.Sheets[sheetnames]);
+      break;
+    case "higherInstitute":
+      sheetnames = workbook.SheetNames[3];
+      data = XLSX.utils.sheet_to_json(workbook.Sheets[sheetnames]);
+      break;
+    case "school":
+      sheetnames = workbook.SheetNames[4];
+      data = XLSX.utils.sheet_to_json(workbook.Sheets[sheetnames]);
+      break;
+    case "course":
+      sheetnames = workbook.SheetNames[5];
+      data = XLSX.utils.sheet_to_json(workbook.Sheets[sheetnames]);
+      break;
+  }
+  
+  console.log(data);
+  */
+
   // Animes, Movies & Series Category
   await Guild.channels
     .create({
-      name: local["AMSeries"],
+      name: local[5]["AMSeries"],
       type: ChannelType.GuildCategory,
       permissionOverwrites: [
         {
@@ -561,30 +597,30 @@ async function createCategories(Guild) {
 
       await Guild.channels
         .create({
-          name: local["anime"],
+          name: local[5]["anime"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["moviesSeriesChat"],
+          name: local[5]["moviesSeriesChat"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels.create({
-        name: local["animeCinema"],
+        name: local[5]["animeCinema"],
         type: ChannelType.GuildVoice,
         parent: CategoryChannel,
       });
       await Guild.channels.create({
-        name: local["movieCinema"],
+        name: local[5]["movieCinema"],
         type: ChannelType.GuildVoice,
         parent: CategoryChannel,
       });
       await Guild.channels.create({
-        name: local["seriesTV"],
+        name: local[5]["seriesTV"],
         type: ChannelType.GuildVoice,
         parent: CategoryChannel,
       });
@@ -593,7 +629,7 @@ async function createCategories(Guild) {
   // Events & Games Category
   await Guild.channels
     .create({
-      name: local["eventsGames"],
+      name: local[5]["eventsGames"],
       type: ChannelType.GuildCategory,
       permissionOverwrites: [
         {
@@ -611,7 +647,7 @@ async function createCategories(Guild) {
 
       await Guild.channels
         .create({
-          name: local["events"],
+          name: local[5]["events"],
           type: ChannelType.GuildAnnouncement,
           parent: CategoryChannel,
           permissionOverwrites: [
@@ -629,7 +665,7 @@ async function createCategories(Guild) {
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["giveaways"],
+          name: local[5]["giveaways"],
           type: ChannelType.GuildAnnouncement,
           parent: CategoryChannel,
           permissionOverwrites: [
@@ -647,14 +683,14 @@ async function createCategories(Guild) {
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["gamingChat"],
+          name: local[5]["gamingChat"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels
         .create({
-          name: local["giveawayCommands"],
+          name: local[5]["giveawayCommands"],
           type: ChannelType.GuildText,
           parent: CategoryChannel,
           permissionOverwrites: [
@@ -672,12 +708,12 @@ async function createCategories(Guild) {
         })
         .then(async (Channel) => await Channel.send("First"));
       await Guild.channels.create({
-        name: local["eventVC"],
+        name: local[5]["eventVC"],
         type: ChannelType.GuildVoice,
         parent: CategoryChannel,
       });
       await Guild.channels.create({
-        name: local["gamingVC"],
+        name: local[5]["gamingVC"],
         type: ChannelType.GuildVoice,
         parent: CategoryChannel,
       });

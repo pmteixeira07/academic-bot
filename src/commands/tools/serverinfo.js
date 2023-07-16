@@ -203,6 +203,7 @@ module.exports = {
               guildLanguage: "None",
               guildType: "None",
               guildCreatedUsingBot: false,
+              filePath: "None",
             });
 
             await guildProfile.save().catch(console.error);

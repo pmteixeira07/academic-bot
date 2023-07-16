@@ -1,6 +1,7 @@
 const { createCategories } = require("../../createFuntions/createCategories");
 const { createRoles } = require("../../createFuntions/createRoles");
 const guildP = require("../../schemas/guild.js");
+const XLSX = require("xlsx");
 
 module.exports = {
   data: {
@@ -14,6 +15,11 @@ module.exports = {
     const guildLanguage = guildProfile["guildLanguage"];
 
     const local = require("../../localization/" + guildLanguage + ".json");
+
+    const guildType = guildProfile["guildType"];
+    const filePath = guildProfile["filePath"];
+
+    const workbook = XLSX.readFile(filePath);
 
     await interaction.guild
       .edit({
@@ -35,13 +41,17 @@ module.exports = {
           }
         });
 
+        const data = XLSX.utils.sheet_to_json(workbook.Sheets[guildType]);
+
+        console.log(data);
+
         await createRoles(updatedGuild);
         await createCategories(updatedGuild);
 
         //  console.log(local);
 
         await updatedGuild.channels.cache
-          .find((channel) => channel.name === local["welcome"])
+          .find((channel) => channel.name === local[5]["welcome"])
           .send({ content: "Done!", ephemeral: true });
 
         guildProfile["guildCreatedUsingBot"] = true;

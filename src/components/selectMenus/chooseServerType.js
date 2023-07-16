@@ -26,12 +26,12 @@ module.exports = {
 
     const modal = new ModalBuilder()
       .setCustomId("chooseFile")
-      .setTitle(local["chooseFileTitle"]);
+      .setTitle(local[3]["chooseFileTitle"]);
     //  "Selecione o config.xlsx"
 
     const filePath = new TextInputBuilder()
       .setCustomId("filePath")
-      .setLabel(local["filePathLabel"])
+      .setLabel(local[3]["filePathLabel"])
       //  'Qual é o caminho para o ficheiro "config.xlsx"?'
       .setMinLength(3)
       .setPlaceholder("Ex.: C:\\Users\\<user>\\Downloads\\config.xlsx")

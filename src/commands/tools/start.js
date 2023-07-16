@@ -35,6 +35,7 @@ module.exports = {
         guildLanguage: "None",
         guildType: "None",
         guildCreatedUsingBot: false,
+        filePath: "None",
       });
 
       await guildProfile.save().catch(console.error);
@@ -47,6 +48,7 @@ module.exports = {
         : "None";
       guildProfile["guildLanguage"] = "None";
       guildProfile["guildType"] = "None";
+      guildProfile["filePath"] = "None";
       await guildProfile.save().catch(console.error);
       //  console.log("Server profile updated!");
       //  console.log(guildProfile);
@@ -74,11 +76,11 @@ module.exports = {
 
             selectMenuOptions.push(
               new StringSelectMenuOptionBuilder({
-                label: local["language"],
+                label: local[0]["language"],
                 value: value,
-                description: local["langDescription"],
+                description: local[0]["langDescription"],
                 emoji: {
-                  name: local["langEmoji"],
+                  name: local[0]["langEmoji"],
                 },
               })
             );
@@ -111,7 +113,7 @@ module.exports = {
 
               if (confirmation.customId === "chooseLanguage") {
                 await interaction.editReply({
-                  content: `Você selecionou: ${confirmation.values[0]}`,
+                  content: `Você selecionou: **${confirmation.values[0]}**`,
                   components: [],
                 });
               } else {

@@ -5,7 +5,6 @@ const {
   ComponentType,
 } = require("discord.js");
 const guildP = require("../../schemas/guild.js");
-const XLSX = require("xlsx");
 
 module.exports = {
   data: {
@@ -20,12 +19,10 @@ module.exports = {
 
     const local = require("../../localization/" + guildLanguage + ".json");
 
-    const filePath = interaction.fields.getTextInputValue("filePath");
-    const workbook = XLSX.readFile(filePath);
-    const sheetnames = workbook.SheetNames[0];
-    const data = XLSX.utils.sheet_to_json(workbook.Sheets[sheetnames]);
-
-    console.log(data);
+    guildProfile["filePath"] = interaction.fields.getTextInputValue("filePath");
+    await guildProfile.save().catch(console.error);
+    //  console.log("Server profile updated!");
+    //  console.log(guildProfile);
 
     const btnConfirm = new ButtonBuilder()
       .setCustomId("confirmStart")
@@ -39,7 +36,7 @@ module.exports = {
 
     await interaction
       .reply({
-        content: local["confirmStartMsg"],
+        content: local[4]["confirmStartMsg"],
         components: [
           new ActionRowBuilder().addComponents(btnConfirm, btnCancel),
         ],
@@ -62,14 +59,14 @@ module.exports = {
             confirmation.customId != "confirmStart"
           ) {
             await interaction.editReply({
-              content: local["cancelMsg"],
+              content: local[2]["cancelMsg"],
               // "Ação cancelada."
               components: [],
             });
           }
         } catch (e) {
           await interaction.editReply({
-            content: local["confirmNotReceived"],
+            content: local[2]["confirmNotReceived"],
             //  "Ação cancelada. Confirmação não recebida no espaço de 1 minuto."
             components: [],
           });
